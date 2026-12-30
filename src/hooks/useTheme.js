@@ -1,40 +1,34 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect } from 'react';
 
 const STORAGE_KEY = 'aecm-theme';
+const raiz = () => document.documentElement;
 
-// O tema inicial já foi aplicado por um script inline no index.html; aqui só sincronizamos.
+const lerSalvo = () => {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null; // Armazenamento indisponível (modo privado)
+  }
+};
+
+// A classe `dark` no <html> é a única fonte do tema; o script do index.html a aplica antes da pintura.
 export function useTheme() {
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
-
-  useEffect(() => {
-    document.documentElement.classList.toggle('dark', isDark);
-  }, [isDark]);
-
-  // Acompanha o sistema enquanto o usuário não escolheu um tema manualmente.
+  // Acompanha o sistema enquanto a pessoa não escolheu um tema manualmente.
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (e) => {
-      try {
-        if (!localStorage.getItem(STORAGE_KEY)) setIsDark(e.matches);
-      } catch {
-        setIsDark(e.matches);
-      }
+      if (!lerSalvo()) raiz().classList.toggle('dark', e.matches);
     };
     media.addEventListener('change', onChange);
     return () => media.removeEventListener('change', onChange);
   }, []);
 
-  const toggle = useCallback(() => {
-    setIsDark((prev) => {
-      const next = !prev;
-      try {
-        localStorage.setItem(STORAGE_KEY, next ? 'dark' : 'light');
-      } catch {
-        // Armazenamento indisponível (modo privado): o tema vale só para esta visita.
-      }
-      return next;
-    });
+  return useCallback(() => {
+    const escuro = raiz().classList.toggle('dark');
+    try {
+      localStorage.setItem(STORAGE_KEY, escuro ? 'dark' : 'light');
+    } catch {
+      // Sem armazenamento, o tema vale só para esta visita.
+    }
   }, []);
-
-  return { isDark, toggle };
 }

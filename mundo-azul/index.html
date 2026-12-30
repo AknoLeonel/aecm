@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mundo Azul: transparência do projeto | AECM</title>
+    <meta name="description" content="Karatê e capoeira para crianças e adolescentes com autismo em Santa Maria, DF. Veja o termo de fomento, os R$ 250 mil item por item, notas fiscais e metas." />
+    <link rel="canonical" href="https://aecm.com.br/mundo-azul/" />
+    <meta name="theme-color" content="#0a7a85" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="AECM" />
+    <meta property="og:url" content="https://aecm.com.br/mundo-azul/" />
+    <meta property="og:title" content="Mundo Azul: transparência do projeto | AECM" />
+    <meta property="og:description" content="Karatê e capoeira para crianças e adolescentes com autismo em Santa Maria, DF. Veja o termo de fomento, os R$ 250 mil item por item, notas fiscais e metas." />
+    <meta property="og:image" content="https://aecm.com.br/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logomarca da AECM e figuras em fitas coloridas praticando karatê e capoeira" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+
+    <!-- Aplica o tema antes da pintura para evitar "flash" de cor -->
+    <script>
+      try {
+        var tema = localStorage.getItem('aecm-theme');
+      } catch (e) {}
+      if (tema ? tema === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.classList.add('dark');
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://aecm.com.br/mundo-azul/#pagina",
+            "url": "https://aecm.com.br/mundo-azul/",
+            "name": "Mundo Azul: transparência do projeto",
+            "inLanguage": "pt-BR",
+            "dateModified": "2026-12-23",
+            "isPartOf": {
+              "@id": "https://aecm.com.br/#site"
+            },
+            "about": {
+              "@id": "https://aecm.com.br/mundo-azul/#projeto"
+            }
+          },
+          {
+            "@type": "Project",
+            "@id": "https://aecm.com.br/mundo-azul/#projeto",
+            "name": "Mundo Azul",
+            "description": "Aulas adaptadas de karatê e capoeira para crianças e adolescentes de 4 a 14 anos com Transtorno do Espectro Autista, em Santa Maria, DF.",
+            "parentOrganization": {
+              "@type": "NGO",
+              "@id": "https://aecm.com.br/#organizacao",
+              "name": "Associação Esporte e Cultura em Movimento",
+              "legalName": "Associação Esporte e Cultura em Movimento",
+              "alternateName": "AECM",
+              "url": "https://aecm.com.br/",
+              "logo": "https://aecm.com.br/marca/logo-aecm.png",
+              "image": "https://aecm.com.br/og.png",
+              "description": "Associação sem fins lucrativos que promove esporte, arte, cultura e inclusão no Distrito Federal.",
+              "taxID": "35.155.169/0001-03",
+              "foundingDate": "2019-10-10",
+              "telephone": "+55-61-99694-2323",
+              "email": "contato.aecm@gmail.com",
+              "address": {
+                "@type": "PostalAddress",
+                "streetAddress": "QE 28, Bloco A, Loja 26",
+                "addressLocality": "Guará II, Brasília",
+                "addressRegion": "DF",
+                "postalCode": "71060-612",
+                "addressCountry": "BR"
+              },
+              "areaServed": {
+                "@type": "AdministrativeArea",
+                "name": "Distrito Federal"
+              },
+              "member": {
+                "@type": "OrganizationRole",
+                "roleName": "Presidente",
+                "member": {
+                  "@type": "Person",
+                  "name": "Pedro Terra de Farias"
+                }
+              }
+            }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Início",
+                "item": "https://aecm.com.br/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Mundo Azul",
+                "item": "https://aecm.com.br/mundo-azul/"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"><!--app--></div>
+    <script type="module" src="/src/main-mundo-azul.jsx"></script>
+  </body>
+</html>

@@ -2,63 +2,328 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Troca suave entre a página inicial e a do Mundo Azul (navegadores compatíveis) */
+@view-transition {
+  navigation: auto;
+}
+
 @layer base {
+  :root {
+    color-scheme: light;
+    --fundo: 255 255 255;
+    --suave: 224 244 243;
+    --cartao: 255 255 255;
+    --ink: 18 48 47;
+    --mut: 71 96 95;
+    --linha: 191 220 218;
+    --link: 10 122 133;
+    --aviso: 200 18 24;
+    --topo: 5.5rem;
+  }
+  :root.dark {
+    color-scheme: dark;
+    --fundo: 6 42 46;
+    --suave: 10 56 61;
+    --cartao: 12 65 71;
+    --ink: 233 246 246;
+    --mut: 169 201 201;
+    --linha: 36 92 98;
+    --link: 95 214 214;
+    --aviso: 255 146 113;
+  }
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: var(--topo);
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-ink-50 text-ink-900 antialiased transition-colors duration-300 dark:bg-ink-950 dark:text-ink-100;
+    @apply bg-fundo font-sans text-base leading-relaxed text-ink antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
-    @apply outline-none ring-2 ring-brand-500 ring-offset-2 ring-offset-ink-50 dark:ring-offset-ink-950;
+    outline: 3px solid #f34009;
+    outline-offset: 3px;
+  }
+  .sobre-petroleo :focus-visible {
+    outline-color: #fff;
   }
   ::selection {
-    @apply bg-brand-500 text-white;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html {
-      scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
-    }
+    @apply bg-petroleo text-white;
   }
 }
 
 @layer components {
   .container-page {
-    @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8;
+    @apply mx-auto w-full max-w-[1200px] px-5 sm:px-8;
   }
-  .eyebrow {
-    @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-600 dark:text-brand-400;
+  .secao {
+    @apply py-16 sm:py-24;
   }
   .h-section {
-    @apply font-display text-3xl font-extrabold tracking-tight text-ink-900 sm:text-4xl lg:text-5xl dark:text-white;
-  }
-  .card {
-    @apply rounded-3xl border border-ink-200 bg-white dark:border-ink-800 dark:bg-ink-900;
+    @apply text-[1.75rem] leading-[1.12] sm:text-4xl;
   }
   .btn {
-    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-lg px-6 py-3 text-base font-semibold transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
   }
   .btn-primary {
-    @apply btn bg-brand-500 text-ink-950 shadow-lg shadow-brand-500/25 hover:bg-brand-400 hover:shadow-brand-500/40;
-  }
-  .btn-dark {
-    @apply btn bg-ink-900 text-white hover:bg-ink-700 dark:bg-white dark:text-ink-900 dark:hover:bg-ink-200;
+    @apply btn bg-petroleo text-white hover:bg-petroleo-escuro;
   }
   .btn-ghost {
-    @apply btn border border-ink-300 text-ink-800 hover:border-ink-900 hover:bg-ink-100 dark:border-ink-700 dark:text-ink-100 dark:hover:border-ink-400 dark:hover:bg-ink-800;
+    @apply btn border border-link/50 text-link hover:border-link hover:bg-link/10;
+  }
+  .btn-claro {
+    @apply btn bg-white text-petroleo-escuro hover:bg-[#e0f4f3];
+  }
+  .btn-contorno {
+    @apply btn border border-white/60 text-white hover:border-white hover:bg-white/10;
+  }
+  .link {
+    @apply font-semibold text-link underline decoration-link/40 underline-offset-4 transition-colors hover:decoration-link;
+  }
+  .rotulo {
+    @apply text-sm text-mut;
+  }
+  .trilho {
+    @apply bg-linha dark:bg-fundo;
+  }
+  .num {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
   }
   .field {
-    @apply w-full rounded-2xl border border-ink-200 bg-ink-50 px-4 py-3 text-base text-ink-900 placeholder-ink-400 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30 dark:border-ink-700 dark:bg-ink-950 dark:text-white dark:placeholder-ink-500;
+    @apply w-full rounded-lg border border-linha bg-fundo px-4 py-3 text-base text-ink placeholder:text-mut/80 focus:border-link focus:outline-none focus:ring-2 focus:ring-link/40;
   }
   .field-error {
-    @apply border-red-500 focus:border-red-500 focus:ring-red-500/30 dark:border-red-400;
+    @apply border-aviso focus:border-aviso focus:ring-aviso/30;
+  }
+
+  /* As três faixas do papel timbrado: turquesa, vermelho e laranja, nessa ordem */
+  .faixas {
+    @apply overflow-hidden bg-fundo;
+  }
+  .faixas i {
+    display: block;
+    height: 10px;
+    transform-origin: right;
+    animation: faixa 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  .faixas i:nth-child(1) {
+    background: #00b1aa;
+  }
+  .faixas i:nth-child(2) {
+    background: #d8171c;
+    margin-left: 4%;
+    animation-delay: 0.12s;
+  }
+  .faixas i:nth-child(3) {
+    background: #f34009;
+    margin-left: 8%;
+    animation-delay: 0.24s;
+  }
+
+  /* Tabelas: no celular cada linha vira um bloco, sem rolagem lateral */
+  .tabela {
+    @apply w-full border-collapse;
+  }
+  .tabela th {
+    @apply border-b border-linha py-3 pr-4 text-left text-sm font-semibold text-mut;
+  }
+  .tabela td,
+  .tabela tbody th {
+    @apply border-b border-linha py-3 pr-4 text-left align-baseline;
+  }
+  .tabela tbody th {
+    @apply text-base text-ink;
+  }
+  .tabela .dir {
+    @apply text-right;
+  }
+  .tabela tr > :last-child {
+    padding-right: 0;
+  }
+  .tabela tfoot :is(td, th) {
+    @apply border-b-0 text-base font-bold text-ink;
+  }
+}
+
+/* ---------- Movimento ---------- */
+
+/* Só o que está abaixo da dobra espera para aparecer; a classe vem do JS (lib/reveal.js),
+   então sem JavaScript todo o conteúdo continua visível. */
+.espera {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.chegou {
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.barra {
+  transform-origin: left;
+}
+.espera .barra {
+  transform: scaleX(0);
+}
+.chegou .barra {
+  transition: transform 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+
+@keyframes faixa {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes sobe {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+@keyframes traco {
+  from {
+    stroke-dashoffset: 1;
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes surge {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+.anim-sobe {
+  animation: sobe 0.7s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+/* Figuras da abertura: as fitas se desenham uma única vez e param */
+.cena .fita {
+  stroke-dasharray: 1;
+  animation: traco 0.9s cubic-bezier(0.45, 0, 0.2, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+.cena .surge {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: surge 0.6s cubic-bezier(0.34, 1.4, 0.64, 1) backwards;
+  animation-delay: var(--d, 0s);
+}
+
+/* Abre e fecha com altura animada (menu do celular) */
+.dobra {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease;
+}
+.dobra[data-aberto='true'] {
+  grid-template-rows: 1fr;
+}
+.dobra > * {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Diálogo nativo: o navegador prende o foco e fecha com Esc */
+dialog.modal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    overlay 0.35s allow-discrete,
+    display 0.35s allow-discrete;
+}
+dialog.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+}
+dialog.modal::backdrop {
+  background: rgb(4 30 33 / 0.65);
+}
+body:has(dialog.modal[open]) {
+  overflow: hidden;
+}
+
+@media (max-width: 639px) {
+  .empilha,
+  .empilha tbody,
+  .empilha tfoot {
+    display: block;
+  }
+  .empilha thead {
+    display: none;
+  }
+  .empilha tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 16px;
+    padding-block: 14px;
+    border-bottom: 1px solid rgb(var(--linha));
+  }
+  .empilha tfoot tr {
+    border-bottom: 0;
+  }
+  .empilha :is(tbody, tfoot) :is(td, th) {
+    display: block;
+    border: 0;
+    padding: 0;
+  }
+  .empilha td.vazio {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
+
+@media print {
+  .espera {
+    opacity: 1;
+    transform: none;
+  }
+  .espera .barra {
+    transform: none;
+  }
+  .nao-imprime {
+    display: none !important;
+  }
+  * {
+    print-color-adjust: exact;
   }
 }
