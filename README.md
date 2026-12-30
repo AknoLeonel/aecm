@@ -39,7 +39,7 @@ atualize `CONFERIDO_EM`. Se uma soma não fechar, o build para e diz qual.
   vira "Solicitar" por e-mail.
 
 Título, descrição e dados estruturados (Schema.org) ficam em `index.html` e `mundo-azul/index.html`.
-O endereço `https://aecm.com.br` aparece neles, em `public/robots.txt` e em `public/sitemap.xml`.
+O endereço `https://www.aecm.com.br` aparece neles, em `public/robots.txt` e em `public/sitemap.xml`.
 
 ## Marca
 
