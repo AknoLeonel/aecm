@@ -30,20 +30,20 @@ export default function Header({ onToggleTheme, onOpenJoin, fixo = true, atual }
   const corrente = (href) => (href === atual ? 'page' : undefined);
 
   return (
-    <header className={`nao-imprime z-40 border-b border-linha bg-fundo ${fixo ? 'sticky top-0' : 'relative'}`}>
+    <header className={`nao-imprime z-40 tema-claro border-b border-linha bg-white text-ink ${fixo ? 'sticky top-0' : 'relative'}`}>
       <div className="container-page flex items-center justify-between gap-4">
-        <a href="/" className="-ml-3" aria-label="AECM, página inicial">
+        <a href="/" className="py-3" aria-label="AECM, página inicial">
           <Logo className="h-14 lg:h-[72px]" />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+          <ul className="flex items-center gap-2">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
                   aria-current={corrente(link.href)}
-                  className="inline-flex min-h-[44px] items-center rounded-lg px-3 font-semibold transition-colors hover:bg-link/10 hover:text-link aria-[current]:text-link"
+                  className="item-menu"
                 >
                   {link.label}
                 </a>

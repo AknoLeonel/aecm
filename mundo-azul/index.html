@@ -28,8 +28,7 @@
       try {
         var tema = localStorage.getItem('aecm-theme');
       } catch (e) {}
-      if (tema ? tema === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches)
-        document.documentElement.classList.add('dark');
+      if (tema === 'dark') document.documentElement.classList.add('dark');
     </script>
 
     <script type="application/ld+json">

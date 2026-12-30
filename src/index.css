@@ -8,7 +8,9 @@
 }
 
 @layer base {
-  :root {
+  /* .tema-claro: áreas que ficam sempre sobre branco, como o cabeçalho e o bloco da logomarca */
+  :root,
+  .tema-claro {
     color-scheme: light;
     --fundo: 255 255 255;
     --suave: 224 244 243;
@@ -105,6 +107,24 @@
   }
   .field-error {
     @apply border-aviso focus:border-aviso focus:ring-aviso/30;
+  }
+
+  /* Item do menu: as três cores do timbrado correm por baixo */
+  .item-menu {
+    @apply relative inline-flex min-h-[44px] items-center px-3 font-semibold;
+  }
+  .item-menu::after {
+    content: '';
+    position: absolute;
+    inset: auto 0.75rem 0.25rem;
+    height: 3px;
+    background: linear-gradient(90deg, #00b1aa 34%, #d8171c 34% 67%, #f34009 67%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .item-menu:is(:hover, :focus-visible, [aria-current])::after {
+    transform: scaleX(1);
   }
 
   /* As três faixas do papel timbrado: turquesa, vermelho e laranja, nessa ordem */
