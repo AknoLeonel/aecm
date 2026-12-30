@@ -1,84 +1,61 @@
-import { ArrowUp, MessageCircle } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
+import Faixas from './Faixas.jsx';
 import Logo from './Logo.jsx';
-import { FULL_ADDRESS, INSTITUTION, NAV_LINKS, PILLARS, whatsappLink } from '../data/institution.js';
+import { useToday } from '../hooks/useToday.js';
+import { useNavLinks } from '../hooks/useAgenda.js';
+import { FULL_ADDRESS, INSTITUTION } from '../data/institution.js';
 
-export default function Footer() {
+const link = 'inline-flex min-h-[44px] items-center underline-offset-4 hover:underline';
+
+export default function Footer({ conferido }) {
+  const links = useNavLinks();
+  const ano = useToday().slice(0, 4);
   return (
-    <footer className="border-t border-ink-200 bg-white pt-16 dark:border-ink-800 dark:bg-ink-900/40">
-      <div className="container-page grid gap-10 pb-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="sm:col-span-2 lg:col-span-1">
-          <div className="flex items-center gap-3">
-            <Logo className="h-10 w-10" />
-            <span className="font-display text-lg font-extrabold">AECM</span>
+    <footer>
+      <Faixas />
+      <div className="sobre-petroleo bg-petroleo text-white">
+        <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.4fr]">
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Logo className="h-20" />
+            <p className="mt-5 max-w-xs font-semibold">{INSTITUTION.fullName}</p>
+            <p className="mt-1">CNPJ {INSTITUTION.cnpj}</p>
+            <p>Presidente: {INSTITUTION.president}</p>
           </div>
-          <p className="mt-4 text-sm leading-relaxed text-ink-600 dark:text-ink-300">
-            {INSTITUTION.fullName}. Esporte, arte e cidadania no Guará II e em todo o DF.
-          </p>
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn-primary mt-6"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden="true" />
-            {INSTITUTION.phone}
-            <span className="sr-only">(WhatsApp, abre em nova aba)</span>
-          </a>
-        </div>
-
-        <nav aria-label="Rodapé">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Navegação</h2>
-          <ul className="mt-4 space-y-2 text-sm">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} className="text-ink-700 hover:text-brand-600 dark:text-ink-200 dark:hover:text-brand-400">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Atividades (CNAE)</h2>
-          <ul className="mt-4 space-y-2 text-sm text-ink-700 dark:text-ink-200">
-            {PILLARS.map((p) => (
-              <li key={p.id}>
-                {p.title} <span className="font-mono text-xs text-ink-500 dark:text-ink-400">{p.cnae}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="text-xs font-bold uppercase tracking-wider text-ink-500 dark:text-ink-400">Contato</h2>
-          <address className="mt-4 space-y-2 text-sm not-italic text-ink-700 dark:text-ink-200">
-            <p>{FULL_ADDRESS}</p>
-            <p>
-              <a href={INSTITUTION.phoneHref} className="hover:text-brand-600 dark:hover:text-brand-400">
+          <nav aria-label="Rodapé">
+            <h2 className="text-lg">Navegação</h2>
+            <ul className="mt-2">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a href={l.href} className={link}>
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+          <div>
+            <h2 className="text-lg">Contato</h2>
+            <address className="mt-2 not-italic">
+              <p className="py-2">{FULL_ADDRESS}</p>
+              <a href={INSTITUTION.phoneHref} className={link}>
                 {INSTITUTION.phone}
               </a>
-            </p>
-            {INSTITUTION.emails.map((email) => (
-              <p key={email}>
-                <a href={`mailto:${email}`} className="break-all hover:text-brand-600 dark:hover:text-brand-400">
+              {INSTITUTION.emails.map((email) => (
+                <a key={email} href={`mailto:${email}`} className={`${link} w-full break-all`}>
                   {email}
                 </a>
-              </p>
-            ))}
-          </address>
+              ))}
+            </address>
+          </div>
         </div>
-      </div>
-
-      <div className="border-t border-ink-200 dark:border-ink-800">
-        <div className="container-page flex flex-col items-center justify-between gap-4 py-6 text-center text-xs text-ink-500 sm:flex-row sm:text-left dark:text-ink-400">
-          <p>
-            © {new Date().getFullYear()} {INSTITUTION.fullName} · CNPJ {INSTITUTION.cnpj} · Presidente: {INSTITUTION.president}
-          </p>
-          <a href="#inicio" className="inline-flex items-center gap-1.5 font-semibold hover:text-ink-900 dark:hover:text-white">
-            Voltar ao topo
-            <ArrowUp className="h-4 w-4" aria-hidden="true" />
-          </a>
+        <div className="border-t border-white/25">
+          <div className="container-page flex flex-col justify-between gap-2 py-5 text-sm sm:flex-row sm:items-center">
+            <p>{conferido ?? `© ${ano} ${INSTITUTION.fullName}`}</p>
+            <a href="#conteudo" className={`${link} gap-2 font-semibold`}>
+              Voltar ao topo
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </footer>

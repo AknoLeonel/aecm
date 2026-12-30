@@ -1,5 +1,3 @@
-import { Trophy, Palette, HeartHandshake, Drama } from 'lucide-react';
-
 // Fonte única dos dados institucionais. Atualize aqui e o site inteiro reflete a mudança.
 export const INSTITUTION = {
   name: 'AECM',
@@ -13,7 +11,7 @@ export const INSTITUTION = {
   phoneHref: 'tel:+5561996942323',
   whatsappNumber: '5561996942323',
   emails: ['contato.aecm@gmail.com', 'agenciaempatia@gmail.com'],
-  street: 'QE 28 Bloco A, 26, Loja 26',
+  street: 'QE 28, Bloco A, Loja 26',
   district: 'Guará II',
   city: 'Brasília',
   state: 'DF',
@@ -30,61 +28,35 @@ export const whatsappLink = (
   text = 'Olá! Gostaria de saber mais sobre os projetos da AECM.',
 ) => `https://wa.me/${INSTITUTION.whatsappNumber}?text=${encodeURIComponent(text)}`;
 
-export const yearsActive = () => new Date().getFullYear() - INSTITUTION.foundedYear;
-
 // Os 4 pilares correspondem às atividades econômicas (CNAE) registradas no CNPJ.
 export const PILLARS = [
   {
     id: 'esporte',
-    filter: 'esporte',
     title: 'Esporte em Movimento',
-    category: 'Esporte',
     cnae: '9319-1/01',
-    icon: Trophy,
-    accent: 'from-brand-400 to-brand-600',
-    chip: 'text-brand-700 bg-brand-100 dark:text-brand-300 dark:bg-brand-500/15',
     description:
       'Campeonatos comunitários de futebol, futsal e basquete, corridas de rua e escolinhas esportivas para crianças e jovens do Guará e de todo o DF.',
-    highlights: ['Futebol & Futsal', 'Basquete', 'Corridas'],
   },
   {
     id: 'arte',
-    filter: 'cultura',
     title: 'Arte & Cultura',
-    category: 'Cultura',
     cnae: '8592-9/99',
-    icon: Palette,
-    accent: 'from-violet-400 to-violet-600',
-    chip: 'text-violet-700 bg-violet-100 dark:text-violet-300 dark:bg-violet-500/15',
     description:
       'Oficinas gratuitas de pintura, artes visuais, teatro e dança, valorizando talentos locais e o acesso à cultura.',
-    highlights: ['Pintura', 'Teatro', 'Dança'],
   },
   {
     id: 'espetaculos',
-    filter: 'cultura',
     title: 'Eventos & Espetáculos',
-    category: 'Cultura',
     cnae: '9001-9/99',
-    icon: Drama,
-    accent: 'from-fuchsia-400 to-pink-600',
-    chip: 'text-pink-700 bg-pink-100 dark:text-pink-300 dark:bg-pink-500/15',
     description:
       'Produção de apresentações cênicas, festivais e espetáculos abertos à comunidade, levando arte para as ruas e praças do DF.',
-    highlights: ['Festivais', 'Apresentações', 'Mostras'],
   },
   {
     id: 'direitos',
-    filter: 'social',
     title: 'Defesa de Direitos',
-    category: 'Social',
     cnae: '9430-8/00',
-    icon: HeartHandshake,
-    accent: 'from-emerald-400 to-teal-600',
-    chip: 'text-emerald-700 bg-emerald-100 dark:text-emerald-300 dark:bg-emerald-500/15',
     description:
       'Ações comunitárias de cidadania, inclusão social e orientação sobre direitos, com atenção a jovens e famílias em situação de vulnerabilidade.',
-    highlights: ['Cidadania', 'Inclusão', 'Assistência'],
   },
 ];
 
@@ -95,7 +67,8 @@ export const CATEGORIES = [
   { id: 'social', label: 'Social' },
 ];
 
-// Agenda: datas em ISO (AAAA-MM-DD). Eventos com data passada saem da lista automaticamente.
+// Agenda: datas em ISO (AAAA-MM-DD). Eventos passados saem da lista sozinhos e, sem nenhum evento
+// futuro, a seção inteira some da página.
 export const EVENTS = [
   {
     id: 'futsal-2026',
@@ -159,9 +132,10 @@ export const DOCUMENTS = [
 ];
 
 export const NAV_LINKS = [
-  { href: '#sobre', label: 'Sobre' },
-  { href: '#pilares', label: 'Pilares' },
-  { href: '#agenda', label: 'Agenda' },
-  { href: '#transparencia', label: 'Transparência' },
-  { href: '#contato', label: 'Contato' },
+  { href: '/mundo-azul/', label: 'Mundo Azul' },
+  { href: '/#sobre', label: 'Sobre' },
+  { href: '/#areas', label: 'Áreas' },
+  { href: '/#agenda', label: 'Agenda' },
+  { href: '/#transparencia', label: 'Transparência' },
+  { href: '/#contato', label: 'Contato' },
 ];

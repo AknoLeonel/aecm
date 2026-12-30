@@ -1,10 +1,9 @@
-export default function Logo({ className = 'h-10 w-10' }) {
+// Logomarca oficial. Manual: 56 a 190 px de altura, respiro de 1/6 da altura, sem sombra nem giro
+// e sempre sobre branco (o retângulo branco garante isso no tema escuro e sobre o petróleo).
+export default function Logo({ className = 'h-14' }) {
   return (
-    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
-      <rect width="64" height="64" rx="16" className="fill-ink-900 dark:fill-white" />
-      <path d="M14 46 28 16h8l14 30h-8l-3-7H25l-3 7z" className="fill-brand-500" />
-      <path d="M27.5 33h9L32 23z" className="fill-ink-900 dark:fill-white" />
-      <circle cx="48" cy="18" r="5" className="fill-violet-400" />
-    </svg>
+    <span className="inline-block shrink-0 bg-white p-3">
+      <img src="/marca/logo-aecm.png" alt="AECM" width="298" height="378" className={`${className} w-auto`} />
+    </span>
   );
 }

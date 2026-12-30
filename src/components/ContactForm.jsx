@@ -1,12 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { AlertCircle, CheckCircle2, Loader2, Mail, MessageCircle, Send } from 'lucide-react';
 import { INSTITUTION, whatsappLink } from '../data/institution.js';
 
 export const INTERESTS = [
-  { value: 'voluntario', label: 'Quero ser voluntário(a)' },
+  { value: 'voluntario', label: 'Quero ser voluntário' },
   { value: 'inscricao', label: 'Inscrição em projeto ou torneio' },
-  { value: 'apoio', label: 'Quero apoiar / doar' },
+  { value: 'apoio', label: 'Quero apoiar ou doar' },
   { value: 'parceria', label: 'Parceria institucional' },
   { value: 'outros', label: 'Outros assuntos' },
 ];
@@ -127,39 +126,33 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
     'aria-describedby': showError(name) ? `${fieldId(name)}-error` : undefined,
   });
 
-  // Função (não componente) para não remontar a animação a cada tecla.
-  const renderError = (name) => (
-    <AnimatePresence>
-      {showError(name) && (
-        <motion.p
-          id={`${fieldId(name)}-error`}
-          initial={{ opacity: 0, height: 0 }}
-          animate={{ opacity: 1, height: 'auto' }}
-          exit={{ opacity: 0, height: 0 }}
-          className="mt-1.5 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400"
-        >
-          <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-          {errors[name]}
-        </motion.p>
-      )}
-    </AnimatePresence>
-  );
+  // Função (não componente) para não remontar o aviso a cada tecla.
+  const renderError = (name) =>
+    showError(name) && (
+      <p
+        id={`${fieldId(name)}-error`}
+        className="anim-sobe mt-1.5 flex items-center gap-1.5 text-sm text-aviso"
+      >
+        <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+        {errors[name]}
+      </p>
+    );
 
-  const labelClass = 'mb-1.5 block text-sm font-semibold text-ink-800 dark:text-ink-100';
+  const labelClass = 'mb-1.5 block text-sm font-semibold text-ink';
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="sm:col-span-2">
           <label htmlFor={fieldId('name')} className={labelClass}>
-            Nome completo <span aria-hidden="true" className="text-brand-600">*</span>
+            Nome completo <span aria-hidden="true" className="text-aviso">*</span>
           </label>
           <input
             id={fieldId('name')}
             type="text"
             autoComplete="name"
             required
-            autoFocus={autoFocus}
+            data-autofocus={autoFocus || undefined}
             value={values.name}
             onChange={update('name')}
             onBlur={blur('name')}
@@ -171,7 +164,7 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
 
         <div>
           <label htmlFor={fieldId('email')} className={labelClass}>
-            E-mail <span aria-hidden="true" className="text-brand-600">*</span>
+            E-mail <span aria-hidden="true" className="text-aviso">*</span>
           </label>
           <input
             id={fieldId('email')}
@@ -191,7 +184,7 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
 
         <div>
           <label htmlFor={fieldId('phone')} className={labelClass}>
-            WhatsApp <span className="font-normal text-ink-500 dark:text-ink-400">(opcional)</span>
+            WhatsApp <span className="font-normal text-mut">(opcional)</span>
           </label>
           <input
             id={fieldId('phone')}
@@ -223,7 +216,7 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
 
         <div className="sm:col-span-2">
           <label htmlFor={fieldId('message')} className={labelClass}>
-            Mensagem <span aria-hidden="true" className="text-brand-600">*</span>
+            Mensagem <span aria-hidden="true" className="text-aviso">*</span>
           </label>
           <textarea
             id={fieldId('message')}
@@ -240,7 +233,7 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
         </div>
       </div>
 
-      <p className="text-xs text-ink-500 dark:text-ink-400">
+      <p className="text-sm text-mut">
         <span aria-hidden="true">*</span> Campos obrigatórios. Seus dados são usados apenas para responder ao contato.
       </p>
 
@@ -254,12 +247,12 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
           {status.state === 'sending' ? 'Enviando…' : 'Enviar mensagem'}
         </button>
       ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <button type="submit" name="channel" value="whatsapp" className="btn-primary py-4">
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+          <button type="submit" name="channel" value="whatsapp" className="btn-primary px-3 py-4">
             <MessageCircle className="h-4 w-4" aria-hidden="true" />
             Enviar pelo WhatsApp
           </button>
-          <button type="submit" name="channel" value="email" className="btn-ghost py-4">
+          <button type="submit" name="channel" value="email" className="btn-ghost px-3 py-4">
             <Mail className="h-4 w-4" aria-hidden="true" />
             Enviar por e-mail
           </button>
@@ -267,27 +260,22 @@ export default function ContactForm({ initialInterest = 'voluntario', initialMes
       )}
 
       <div aria-live="polite" role="status">
-        <AnimatePresence>
-          {status.message && (
-            <motion.p
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0 }}
-              className={`flex items-start gap-2 rounded-2xl border p-4 text-sm font-medium ${
-                status.state === 'error'
-                  ? 'border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300'
-                  : 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300'
-              }`}
-            >
-              {status.state === 'error' ? (
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              ) : (
-                <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              )}
-              {status.message}
-            </motion.p>
-          )}
-        </AnimatePresence>
+        {status.message && (
+          <p
+            className={`flex items-start gap-2 anim-sobe rounded-lg border p-4 text-sm font-medium ${
+              status.state === 'error'
+                ? 'border-aviso/40 bg-aviso/10 text-aviso'
+                : 'border-link/40 bg-link/10 text-ink'
+            }`}
+          >
+            {status.state === 'error' ? (
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            ) : (
+              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+            )}
+            {status.message}
+          </p>
+        )}
       </div>
     </form>
   );
